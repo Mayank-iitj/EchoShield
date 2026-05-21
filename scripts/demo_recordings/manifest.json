@@ -1,0 +1,81 @@
+[
+  {
+    "filename": "demo_01_otp_scam_deepfake.wav",
+    "label": "fake",
+    "description": "OTP fraud call \u2014 deepfake voice impersonating SBI",
+    "expected_signals": [
+      "OTP_REQUEST",
+      "IMPERSONATION"
+    ],
+    "expected_peak_risk": "~0.88",
+    "language": "en",
+    "duration_hint": "~22s",
+    "demo_path": "scripts\\demo_recordings\\demo_01_otp_scam_deepfake.wav",
+    "training_path": "backend\\training\\data\\audio\\fake\\demo_01_otp_scam_deepfake.wav"
+  },
+  {
+    "filename": "demo_02_bank_impersonation.wav",
+    "label": "fake",
+    "description": "RBI impersonation with financial pressure & arrest threat",
+    "expected_signals": [
+      "IMPERSONATION",
+      "FINANCIAL_PRESSURE"
+    ],
+    "expected_peak_risk": "~0.91",
+    "language": "en",
+    "duration_hint": "~28s",
+    "demo_path": "scripts\\demo_recordings\\demo_02_bank_impersonation.wav",
+    "training_path": "backend\\training\\data\\audio\\fake\\demo_02_bank_impersonation.wav"
+  },
+  {
+    "filename": "demo_03_urgency_threat.wav",
+    "label": "fake",
+    "description": "Electricity disconnection scam \u2014 real voice, high urgency",
+    "expected_signals": [
+      "URGENCY"
+    ],
+    "expected_peak_risk": "~0.74",
+    "language": "en",
+    "duration_hint": "~20s",
+    "demo_path": "scripts\\demo_recordings\\demo_03_urgency_threat.wav",
+    "training_path": "backend\\training\\data\\audio\\fake\\demo_03_urgency_threat.wav"
+  },
+  {
+    "filename": "demo_04_legitimate_call.wav",
+    "label": "real",
+    "description": "Genuine friendly conversation \u2014 control / SAFE sample",
+    "expected_signals": [
+      "SAFE"
+    ],
+    "expected_peak_risk": "~0.08",
+    "language": "en",
+    "duration_hint": "~25s",
+    "demo_path": "scripts\\demo_recordings\\demo_04_legitimate_call.wav",
+    "training_path": "backend\\training\\data\\audio\\real\\demo_04_legitimate_call.wav"
+  },
+  {
+    "filename": "demo_05_deepfake_only_promo.wav",
+    "label": "fake",
+    "description": "TTS deepfake voice \u2014 benign content, tests voice-only detection",
+    "expected_signals": [],
+    "expected_peak_risk": "~0.45",
+    "language": "en",
+    "duration_hint": "~18s",
+    "demo_path": "scripts\\demo_recordings\\demo_05_deepfake_only_promo.wav",
+    "training_path": "backend\\training\\data\\audio\\fake\\demo_05_deepfake_only_promo.wav"
+  },
+  {
+    "filename": "demo_06_hindi_english_otp.wav",
+    "label": "fake",
+    "description": "Code-switched Hindi/English scam \u2014 OTP + urgency (India-specific)",
+    "expected_signals": [
+      "OTP_REQUEST",
+      "URGENCY"
+    ],
+    "expected_peak_risk": "~0.86",
+    "language": "hi",
+    "duration_hint": "~30s",
+    "demo_path": "scripts\\demo_recordings\\demo_06_hindi_english_otp.wav",
+    "training_path": "backend\\training\\data\\audio\\fake\\demo_06_hindi_english_otp.wav"
+  }
+]
