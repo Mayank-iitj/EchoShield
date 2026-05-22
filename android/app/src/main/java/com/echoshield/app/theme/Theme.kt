@@ -1,4 +1,4 @@
-package com.example.echoshield.theme
+package com.echoshield.app.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

@@ -5,10 +5,10 @@ plugins {
 }
 
 android {
-    namespace = "com.example.echoshield"
+    namespace = "com.echoshield.app"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.example.echoshield"
+        applicationId = "com.echoshield.app"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -17,7 +17,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -28,7 +29,7 @@ android {
     buildFeatures {
       compose = true
       aidl = false
-      buildConfig = false
+      buildConfig = true
       shaders = false
     }
 
@@ -61,6 +62,7 @@ dependencies {
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.compose.ui.tooling.preview)
   implementation(libs.androidx.compose.material3)
+  implementation(libs.androidx.compose.material.icons.extended)
   // Tooling
   debugImplementation(libs.androidx.compose.ui.tooling)
   // Instrumented tests

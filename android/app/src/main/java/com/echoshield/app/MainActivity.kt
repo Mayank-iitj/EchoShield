@@ -1,4 +1,4 @@
-package com.example.echoshield
+package com.echoshield.app
 
 import android.app.role.RoleManager
 import android.content.Context
@@ -10,16 +10,15 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.example.echoshield.theme.EchoShieldTheme
+import com.echoshield.app.theme.EchoShieldTheme
+import com.echoshield.app.ui.main.MainScreen
+import com.echoshield.app.R
 
 class MainActivity : ComponentActivity() {
 
@@ -27,15 +26,19 @@ class MainActivity : ComponentActivity() {
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == RESULT_OK) {
-            Toast.makeText(this, "EchoShield is now protecting your calls!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.protection_enabled_toast), Toast.LENGTH_SHORT).show()
+            updateProtectionStatus()
         } else {
-            Toast.makeText(this, "Protection not enabled. We cannot screen calls.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.protection_denied_toast), Toast.LENGTH_LONG).show()
         }
     }
+
+    private var isProtectionEnabled by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        updateProtectionStatus()
 
         setContent {
             EchoShieldTheme {
@@ -43,37 +46,34 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Text("EchoShield Active", style = MaterialTheme.typography.headlineMedium)
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Text("To enable real-time call screening, please grant the permission below.")
-                        Spacer(modifier = Modifier.height(32.dp))
-
-                        Button(onClick = { requestCallScreeningRole() }) {
-                            Text("Enable Call Protection")
-                        }
-                    }
+                    MainScreen(
+                        modifier = Modifier.safeDrawingPadding(),
+                        isProtectionEnabled = isProtectionEnabled,
+                        onEnableProtectionClick = { requestCallScreeningRole() }
+                    )
                 }
             }
+        }
+    }
+
+    private fun updateProtectionStatus() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val roleManager = getSystemService(Context.ROLE_SERVICE) as RoleManager
+            isProtectionEnabled = roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)
         }
     }
 
     private fun requestCallScreeningRole() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val roleManager = getSystemService(Context.ROLE_SERVICE) as RoleManager
-            val isHeld = roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)
-            if (!isHeld) {
+            if (!roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)) {
                 val intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING)
                 requestRoleLauncher.launch(intent)
             } else {
-                Toast.makeText(this, "Protection is already enabled!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.protection_already_enabled_toast), Toast.LENGTH_SHORT).show()
             }
         } else {
-            Toast.makeText(this, "Android 10+ required for Call Screening", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.android_version_unsupported), Toast.LENGTH_SHORT).show()
         }
     }
 }

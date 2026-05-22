@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">EchoShield</string>
+    <string name="main_title">EchoShield</string>
+    <string name="enable_protection">Enable Call Protection</string>
+    <string name="protection_active">EchoShield Active</string>
+    <string name="onboarding_message">To enable real-time call screening, please grant the permission below.</string>
+    <string name="protection_enabled_toast">EchoShield is now protecting your calls!</string>
+    <string name="protection_denied_toast">Protection not enabled. We cannot screen calls.</string>
+    <string name="protection_already_enabled_toast">Protection is already enabled!</string>
+    <string name="android_version_unsupported">Android 10+ required for Call Screening</string>
+    <string name="recent_activity">Recent Activity</string>
+    <string name="system_status">System Status</string>
+    <string name="monitoring">Monitoring&#8230;</string>
+    <string name="risk_level">Risk Level</string>
 </resources>

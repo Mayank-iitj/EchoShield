@@ -1,7 +1,6 @@
-package com.example.echoshield.ui.main
+package com.echoshield.app.ui.main
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,18 +17,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.echoshield.theme.EchoShieldTheme
+import com.echoshield.app.R
 
 @Composable
 fun MainScreen(
     modifier: Modifier = Modifier,
-    riskScore: Float = 0.15f, // Simulated live score
-    status: String = "Monitoring...",
-    recentAlerts: List<String> = listOf("Blocked: +1-555-0199 (Scam)", "Blocked: +91 98765 43210 (Deepfake)")
+    riskScore: Float = 0.15f,
+    status: String = stringResource(R.string.monitoring),
+    recentAlerts: List<String> = listOf("Blocked: +1-555-0199 (Scam)", "Blocked: +91 98765 43210 (Deepfake)"),
+    isProtectionEnabled: Boolean = false,
+    onEnableProtectionClick: () -> Unit = {}
 ) {
     val riskColor by animateColorAsState(
         targetValue = when {
@@ -47,7 +47,7 @@ fun MainScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "EchoShield",
+            text = stringResource(R.string.main_title),
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
@@ -78,7 +78,7 @@ fun MainScreen(
                     color = riskColor
                 )
                 Text(
-                    text = "Risk Level",
+                    text = stringResource(R.string.risk_level),
                     style = MaterialTheme.typography.bodyLarge,
                     color = riskColor
                 )
@@ -92,9 +92,20 @@ fun MainScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        if (!isProtectionEnabled) {
+            Button(
+                onClick = onEnableProtectionClick,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text(stringResource(R.string.enable_protection))
+            }
+            Spacer(modifier = Modifier.height(24.dp))
+        }
+
         // Recent Activity
         Text(
-            text = "Recent Activity",
+            text = stringResource(R.string.recent_activity),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.align(Alignment.Start),
             fontWeight = FontWeight.SemiBold
@@ -133,7 +144,7 @@ fun StatusCard(status: String, color: Color) {
             Spacer(modifier = Modifier.width(16.dp))
             Column {
                 Text(
-                    text = "System Status",
+                    text = stringResource(R.string.system_status),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
